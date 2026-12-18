@@ -5,6 +5,18 @@ public class Employee {
     private String firstName;
     private String lastName;
     private double salary;
+    private static int idGenerator = 1;
+
+    public Employee() {
+        id = idGenerator++;
+    }
+
+    public Employee(String firstName, String lastName, double salary) {
+        id = idGenerator++;
+        setFirstName(firstName);
+        setLastName(lastName);
+        setSalary(salary);
+    }
 
     // Getters
     public int getId() {
@@ -39,9 +51,6 @@ public class Employee {
     // toString method
     @Override
     public String toString() {
-        return "ID: " + id +
-                ", First Name: " + firstName +
-                ", Last Name: " + lastName +
-                ", Salary: " + salary;
+        return id + " " + firstName + " " + lastName + " " + salary;
     }
 }
